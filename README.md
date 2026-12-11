@@ -1,0 +1,68 @@
+# Anchor
+
+Find your way back to the syllabus.
+
+Anchor is a mobile-first study app for the thing most study apps ignore: **recovery**.
+Most tools give you a timer and a to-do list. Anchor notices when you drifted off
+your syllabus, works out what you skipped without noticing, and builds a short,
+time-boxed plan to catch up.
+
+Built for Hack4Service: AccessHack. Designed for a cheap Android phone on a slow
+connection: no account, no server-side copy of your data, no fonts to download.
+
+## Status
+
+Early build. Today, check-in, gaps, syllabus and the "where was I?" recap are in
+place and wired to the tested core. Syllabus import, the catch-up plan screen and
+the optional AI helpers are next.
+
+## Run it locally
+
+```bash
+npm install
+npm run dev     # http://localhost:3000
+npm test        # core logic tests, no browser needed
+```
+
+Open the app and choose **Try the sample course** (WASSCE Biology, 16 topics), or
+go straight to `http://localhost:3000/?demo=1` for a demo-ready state.
+
+## Dev tools
+
+- `node scripts/shots.mjs` drives headless Chrome through the real UI at a 390x844
+  phone viewport and writes screenshots to `./screenshots` (ignored by git).
+- `node scripts/probe.mjs <url>` prints layout measurements and any element
+  overflowing the viewport.
+
+## How it works
+
+The rules live in `src/lib/logic.ts` and are covered by `src/lib/logic.test.ts`:
+
+- **Today** shows the first topic that is still waiting.
+- **Check-in**: covered → covered · partly → shaky · drifted → stays queued and is
+  protected from being called "missed"; topics named in the drift note become
+  shaky.
+- **Skipping ahead** marks the untouched topics before it as **missed**, so they
+  are recoverable instead of silently lost.
+- **Gaps** lists missed first, then shaky, in syllabus order.
+- **Catch-up plan** gives every gap at least five minutes, weights missed topics
+  double, and sums exactly to the time you have.
+- **Recap** is built only from saved check-ins. It never invents progress.
+
+Everything above works with no network and no AI.
+
+## Stack
+
+Next.js (App Router, TypeScript, `src/`) · Tailwind CSS 3 · browser localStorage ·
+Gemini API route (planned, server-side only) · deployed on Vercel.
+
+## Privacy
+
+Your syllabus, topics and check-ins are stored in your browser under
+`anchor:course`. There is no account and no database. If you use an optional AI
+helper, only the text you submit for that job is sent — and the app works with AI
+switched off.
+
+## Licence
+
+MIT

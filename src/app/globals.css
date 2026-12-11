@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /*
+   * System stacks on purpose: a cheap Android phone already has Roboto and
+   * Noto Serif installed, so this costs 0 bytes of font download and 0 render
+   * delay on a slow connection. Swapping in a webfont is a one-line change if
+   * the design ever needs it.
+   */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+  --font-serif: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia,
+    "Times New Roman", serif;
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-serif;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :where(a, button, input, textarea, select, [tabindex]):focus-visible {
+    outline: 2px solid theme("colors.primary.DEFAULT");
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-card border border-line bg-surface;
+  }
+
+  .eyebrow {
+    @apply text-[12px] font-medium uppercase tracking-[0.14em] text-muted;
+  }
+
+  .btn-primary {
+    @apply inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-control
+      bg-primary px-5 py-3 text-[16px] font-medium text-white transition-colors
+      hover:bg-primary-hover disabled:cursor-not-allowed disabled:bg-neutralTint
+      disabled:text-muted;
+  }
+
+  .btn-secondary {
+    @apply inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-control
+      border border-line bg-surface px-5 py-3 text-[15px] font-medium text-ink
+      transition-colors hover:border-muted/50;
+  }
+
+  .link-quiet {
+    @apply text-primary underline decoration-primary/30 underline-offset-4
+      transition-colors hover:decoration-primary;
+  }
+}
+
+/* Respect a learner who has asked the system for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
