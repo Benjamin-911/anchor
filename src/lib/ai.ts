@@ -15,6 +15,14 @@ export interface ParseResult {
   source: ParseSource;
 }
 
+/** A failed call to the AI route, with the HTTP status the route returned. */
+export class AIError extends Error {
+  constructor(readonly status: number) {
+    super(`ai ${status}`);
+    this.name = "AIError";
+  }
+}
+
 interface AIResponse {
   topics?: string[];
 }
@@ -31,7 +39,7 @@ async function postAI(payload: unknown, timeoutMs = TIMEOUT_MS): Promise<AIRespo
       body: JSON.stringify(payload),
       signal: controller.signal,
     });
-    if (!response.ok) throw new Error(`ai ${response.status}`);
+    if (!response.ok) throw new AIError(response.status);
     return (await response.json()) as AIResponse;
   } finally {
     clearTimeout(timer);

@@ -217,6 +217,19 @@ const SCENARIOS = [
       { js: inPage.clickText("Replace and save"), settle: 1200 },
     ],
   },
+  {
+    name: "14-photo-unavailable",
+    url: `${BASE}/#/add`,
+    settle: 1000,
+    fullPage: true,
+    steps: [
+      {
+        file: { selector: 'input[type="file"]', path: path.join(process.cwd(), "public/icon-512.png") },
+        settle: 2500,
+      },
+      { js: "window.scrollTo(0, document.body.scrollHeight)", settle: 600 },
+    ],
+  },
 ];
 
 /* -------------------------------------------------------------------- main --- */
@@ -230,6 +243,7 @@ try {
   const { send } = await connect(page.webSocketDebuggerUrl);
   await send("Page.enable");
   await send("Runtime.enable");
+  await send("DOM.enable");
   await send("Emulation.setDeviceMetricsOverride", {
     width: 390,
     height: 844,
@@ -250,6 +264,18 @@ try {
         });
         if (exceptionDetails) {
           console.error(`  ! ${scenario.name}: ${exceptionDetails.text}`);
+        }
+      }
+      if (step.file) {
+        const { root } = await send("DOM.getDocument", {});
+        const { nodeId } = await send("DOM.querySelector", {
+          nodeId: root.nodeId,
+          selector: step.file.selector,
+        });
+        if (!nodeId) {
+          console.error(`  ! ${scenario.name}: no file field ${step.file.selector}`);
+        } else {
+          await send("DOM.setFileInputFiles", { nodeId, files: [step.file.path] });
         }
       }
       if (step.settle) await sleep(step.settle);

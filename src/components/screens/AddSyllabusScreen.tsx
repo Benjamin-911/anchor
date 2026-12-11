@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import ScreenHeader from "@/components/ScreenHeader";
 import { IconArrowLeft, IconCamera, IconLock } from "@/components/icons";
-import { parseSyllabusPhoto, parseSyllabusText, type ParseSource } from "@/lib/ai";
+import { AIError, parseSyllabusPhoto, parseSyllabusText, type ParseSource } from "@/lib/ai";
 import { downscaleImage } from "@/lib/image";
 import { serializeRoute } from "@/lib/route";
 
@@ -53,10 +53,14 @@ export default function AddSyllabusScreen({
       setStatus("Reading your photo… this can take a moment.");
       const result = await parseSyllabusPhoto(dataUrl);
       onParsed(result.topics, result.source);
-    } catch {
-      setError(
-        "That photo could not be read. Try a clearer, closer photo of the page — or paste the text below.",
-      );
+    } catch (error) {
+      const message =
+        error instanceof AIError && (error.status === 501 || error.status === 503)
+          ? "Photo reading is switched off on this copy of Anchor: it needs the optional AI helper. Paste the text instead — that is read on your device."
+          : error instanceof AIError && error.status === 429
+            ? "The AI helper is busy right now. Wait a minute and try again, or paste the text."
+            : "That photo could not be read. Try a clearer, closer photo of the page — or paste the text instead.";
+      setError(message);
       textareaRef.current?.focus();
     } finally {
       setBusy(null);
@@ -141,7 +145,7 @@ export default function AddSyllabusScreen({
       </p>
 
       {error && (
-        <div className="rounded-card border border-shaky/25 bg-shakyTint px-4 py-3">
+        <div role="alert" className="rounded-card border border-shaky/25 bg-shakyTint px-4 py-3">
           <p className="text-[13.5px] leading-relaxed text-shaky">{error}</p>
         </div>
       )}
