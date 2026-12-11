@@ -27,10 +27,17 @@ you review and confirm the topic list.
 npm install
 npm run dev     # http://localhost:3000
 npm test        # core logic tests, no browser needed
+npm run verify  # tests, typecheck and a production build
 ```
 
 Open the app and choose **Try the sample course** (WASSCE Biology, 16 topics), or
 go straight to `http://localhost:3000/?demo=1` for a demo-ready state.
+
+## Deploy
+
+Anchor is a static shell plus one optional server route, with no database. See
+[DEPLOY.md](./DEPLOY.md) for the GitHub + Vercel walkthrough, the environment
+variables, and the checks to run on the live link.
 
 ## Dev tools
 
@@ -40,6 +47,7 @@ go straight to `http://localhost:3000/?demo=1` for a demo-ready state.
   overflowing the viewport.
 - `node scripts/make-icons.mjs` redraws the PWA icons into `public/` and the app
   directory. The PNGs are committed, so this only matters if the mark changes.
+- `node scripts/make-og.mjs` redraws the 1200x630 social preview card.
 - Offline check, against a real production build:
 
   ```bash

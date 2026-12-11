@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url";
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  poweredByHeader: false,
   // Keep the dev overlay out of screenshots and screen recordings.
   devIndicators: false,
   // Pin the workspace root: this project lives inside a home directory that has
@@ -10,6 +11,28 @@ const nextConfig = {
   // the root.
   turbopack: {
     root: fileURLToPath(new URL(".", import.meta.url)),
+  },
+  async headers() {
+    return [
+      {
+        source: "/(.*)",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Permissions-Policy", value: "microphone=(), geolocation=()" },
+        ],
+      },
+      {
+        // A stale worker would keep an old shell forever; let the browser check.
+        source: "/sw.js",
+        headers: [{ key: "Cache-Control", value: "public, max-age=0, must-revalidate" }],
+      },
+      {
+        source: "/manifest.webmanifest",
+        headers: [{ key: "Cache-Control", value: "public, max-age=0, must-revalidate" }],
+      },
+    ];
   },
 };
 
