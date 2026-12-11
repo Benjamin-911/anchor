@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server";
 
 /**
- * The only server route in Anchor, and it does three jobs:
- *   1. parse  — syllabus text or photo -> ordered topic list
- *   2. match  — drift note -> topic ids the learner actually touched
- *   3. recap  — saved sessions -> 2-3 line "where was I?"
+ * The only server route in Anchor. It has one job:
+ *   parse — syllabus text or photo -> ordered topic list
+ *
+ * Matching a drift note and writing the recap stay on the device. They are
+ * instant, deterministic and private, which matters more than prettier wording.
  *
  * Design rules:
  * - The key never reaches the browser.
@@ -75,7 +76,7 @@ const SYSTEM = [
 ].join(" ");
 
 interface ParsedBody {
-  task: "parse" | "match" | "recap";
+  task: "parse";
   text?: string;
   image?: string;
 }
@@ -83,10 +84,9 @@ interface ParsedBody {
 function readBody(value: unknown): ParsedBody | null {
   if (typeof value !== "object" || value === null) return null;
   const record = value as Record<string, unknown>;
-  const task = record.task;
-  if (task !== "parse" && task !== "match" && task !== "recap") return null;
+  if (record.task !== "parse") return null;
   return {
-    task,
+    task: "parse",
     text: typeof record.text === "string" ? record.text.slice(0, MAX_TEXT_CHARS) : undefined,
     image: typeof record.image === "string" ? record.image : undefined,
   };
@@ -115,9 +115,6 @@ export async function POST(request: Request) {
     return fail(400, "Invalid request");
   }
   if (!body) return fail(400, "Invalid request");
-
-  // Only parse is implemented so far; the other two tasks are wired next.
-  if (body.task !== "parse") return fail(501, "Not implemented yet");
 
   const parts: Record<string, unknown>[] = [];
   if (body.image) {

@@ -198,3 +198,12 @@ export function IconClock(props: IconProps) {
     </Svg>
   );
 }
+
+export function IconWifiOff(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M6 6l12 12" />
+    </Svg>
+  );
+}

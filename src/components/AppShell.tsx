@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import BottomNav from "./BottomNav";
 import Notice from "./Notice";
+import Pwa from "./Pwa";
 import AddSyllabusScreen from "./screens/AddSyllabusScreen";
 import GapsScreen, { type GapEntry } from "./screens/GapsScreen";
 import PlanScreen from "./screens/PlanScreen";
@@ -180,6 +181,7 @@ export default function AppShell() {
   return (
     <>
       <main className="mx-auto w-full max-w-app px-5 pb-32 pt-7">
+        <Pwa />
         <ProblemBanner problem={problem} onDismiss={actions.dismissProblem} />
         {notice && <Notice message={notice} onDismiss={dismissNotice} />}
 

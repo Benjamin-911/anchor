@@ -14,7 +14,8 @@ connection: no account, no server-side copy of your data, no fonts to download.
 
 Working loop. Today, check-in, gaps, catch-up plan, syllabus, the "where was I?"
 recap, syllabus import with a review step, and the optional Gemini parse route are
-in place and wired to the tested core.
+in place and wired to the tested core. The app installs to a home screen and keeps
+working offline after one visit.
 
 Syllabus import accepts pasted text (read on the device as a fallback) or a
 photo (AI only, and it says so when that is unavailable). Nothing is saved until
@@ -37,6 +38,15 @@ go straight to `http://localhost:3000/?demo=1` for a demo-ready state.
   phone viewport and writes screenshots to `./screenshots` (ignored by git).
 - `node scripts/probe.mjs <url>` prints layout measurements and any element
   overflowing the viewport.
+- `node scripts/make-icons.mjs` redraws the PWA icons into `public/` and the app
+  directory. The PNGs are committed, so this only matters if the mark changes.
+- Offline check, against a real production build:
+
+  ```bash
+  npm run build
+  npx next start -p 3100
+  node scripts/offline.mjs   # loads once, cuts the network, reloads, checks screens
+  ```
 
 ## How it works
 
@@ -58,7 +68,8 @@ Everything above works with no network and no AI.
 ## Stack
 
 Next.js (App Router, TypeScript, `src/`) · Tailwind CSS 3 · browser localStorage ·
-Gemini API route (optional, server-side key) · deployed on Vercel.
+service worker + web manifest · Gemini API route (optional, server-side key) ·
+deployed on Vercel.
 
 The AI route is `/api/ai`. Without `GEMINI_API_KEY` it answers 503 and the app
 falls back to local behaviour; see `.env.example`.

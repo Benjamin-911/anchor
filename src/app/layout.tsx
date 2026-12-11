@@ -8,6 +8,11 @@ export const metadata: Metadata = {
     "Anchor notices when you drift off your syllabus, works out what you missed, and builds a short catch-up plan. No account. Your data stays on your device.",
   applicationName: "Anchor",
   formatDetection: { telephone: false },
+  appleWebApp: {
+    capable: true,
+    title: "Anchor",
+    statusBarStyle: "default",
+  },
 };
 
 export const viewport: Viewport = {
