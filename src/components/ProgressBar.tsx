@@ -12,6 +12,7 @@ export default function ProgressBar({
       <div
         className="h-1.5 w-full overflow-hidden rounded-full bg-neutralTint"
         role="progressbar"
+        aria-label="Course progress"
         aria-valuemin={0}
         aria-valuemax={total}
         aria-valuenow={covered}

@@ -48,6 +48,9 @@ variables, and the checks to run on the live link.
 - `node scripts/make-icons.mjs` redraws the PWA icons into `public/` and the app
   directory. The PNGs are committed, so this only matters if the mark changes.
 - `node scripts/make-og.mjs` redraws the 1200x630 social preview card.
+- `node scripts/a11y.mjs` runs axe-core over twelve screen states, including a
+  populated Gaps, Plan, Recap and the review screen. Point it at the live site
+  with `BASE_URL=https://your-site node scripts/a11y.mjs`.
 - Offline check, against a real production build:
 
   ```bash
@@ -72,6 +75,16 @@ The rules live in `src/lib/logic.ts` and are covered by `src/lib/logic.test.ts`:
 - **Recap** is built only from saved check-ins. It never invents progress.
 
 Everything above works with no network and no AI.
+
+## Accessibility
+
+Status is never colour alone: every badge pairs an icon with a text label. Focus
+rings are visible, tap targets are large, status changes announce themselves with
+`aria-live`, and the progress bar carries an accessible name and value text.
+
+axe-core scans of twelve screen states — including a populated Gaps, Plan and
+Recap, and the review screen — report no WCAG A/AA violations. That is automated
+coverage, not a substitute for testing with a screen reader on a real phone.
 
 ## Stack
 
