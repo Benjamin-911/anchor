@@ -1,6 +1,7 @@
 import ScreenHeader from "@/components/ScreenHeader";
 import StatusBadge from "@/components/StatusBadge";
 import { IconLock } from "@/components/icons";
+import { serializeRoute } from "@/lib/route";
 import type { Course } from "@/lib/types";
 
 export default function SyllabusScreen({
@@ -29,6 +30,10 @@ export default function SyllabusScreen({
           </li>
         ))}
       </ol>
+
+      <a href={serializeRoute("add")} className="btn-secondary mt-6">
+        Add or replace syllabus
+      </a>
 
       <div className="mt-8 flex items-start gap-2 text-[12.5px] leading-relaxed text-muted">
         <span className="mt-0.5 shrink-0">

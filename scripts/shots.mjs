@@ -167,6 +167,56 @@ const SCENARIOS = [
     url: `${BASE}/#/syllabus`,
     settle: 1200,
   },
+  {
+    name: "09-plan",
+    url: `${BASE}/#/plan`,
+    settle: 1200,
+  },
+  {
+    name: "10-add",
+    url: `${BASE}/#/add`,
+    settle: 1000,
+  },
+  {
+    name: "11-review",
+    url: `${BASE}/#/add`,
+    settle: 1000,
+    steps: [
+      {
+        js: inPage.typeInto(
+          "#syllabus-text",
+          [
+            "1. Cell structure and organisation",
+            "2. Cell cycle and cell division",
+            "3. Enzymes",
+            "4. Nutrition in plants: photosynthesis",
+            "5. Transport in plants",
+            "6. Respiration",
+            "7. Genetics and heredity",
+          ].join("\n"),
+        ),
+        settle: 200,
+      },
+      { js: inPage.clickText("Build my topic list"), settle: 1600 },
+    ],
+  },
+  {
+    name: "12-after-replace",
+    url: `${BASE}/#/add`,
+    settle: 1000,
+    steps: [
+      {
+        js: inPage.typeInto(
+          "#syllabus-text",
+          ["1. Cell structure", "2. Enzymes", "3. Respiration"].join("\n"),
+        ),
+        settle: 200,
+      },
+      { js: inPage.clickText("Build my topic list"), settle: 1600 },
+      { js: inPage.typeInto("#course-title", "WASSCE Biology (trimmed)"), settle: 200 },
+      { js: inPage.clickText("Replace and save"), settle: 1200 },
+    ],
+  },
 ];
 
 /* -------------------------------------------------------------------- main --- */

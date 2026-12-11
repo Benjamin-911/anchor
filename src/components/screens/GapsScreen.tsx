@@ -37,10 +37,12 @@ export default function GapsScreen({
   course,
   missed,
   shaky,
+  onPlan,
 }: {
   course: Course;
   missed: GapEntry[];
   shaky: GapEntry[];
+  onPlan: () => void;
 }) {
   const empty = missed.length === 0 && shaky.length === 0;
 
@@ -70,6 +72,13 @@ export default function GapsScreen({
         <>
           <Group label="Missed" entries={missed} />
           <Group label="Shaky" entries={shaky} />
+
+          <button type="button" onClick={onPlan} className="btn-primary mt-6">
+            Build a catch-up plan
+          </button>
+          <p className="mt-2 text-center text-[12.5px] leading-relaxed text-muted">
+            Start with the time you actually have — 15 minutes is enough.
+          </p>
         </>
       )}
     </div>

@@ -77,6 +77,18 @@ export interface Recap {
   nextTopic?: Topic;
 }
 
+/** A syllabus waiting in the review screen. Never saved until the learner says so. */
+export interface DraftTopic {
+  id: string;
+  title: string;
+}
+
+export interface Draft {
+  title: string;
+  topics: DraftTopic[];
+  source?: "ai" | "local";
+}
+
 /** Every gap gets at least this long in a catch-up plan. */
 export const MIN_SLICE_MINUTES = 5;
 export const MAX_PLAN_MINUTES = 240;

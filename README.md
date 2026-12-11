@@ -12,9 +12,13 @@ connection: no account, no server-side copy of your data, no fonts to download.
 
 ## Status
 
-Early build. Today, check-in, gaps, syllabus and the "where was I?" recap are in
-place and wired to the tested core. Syllabus import, the catch-up plan screen and
-the optional AI helpers are next.
+Working loop. Today, check-in, gaps, catch-up plan, syllabus, the "where was I?"
+recap, syllabus import with a review step, and the optional Gemini parse route are
+in place and wired to the tested core.
+
+Syllabus import accepts pasted text (read on the device as a fallback) or a
+photo (AI only, and it says so when that is unavailable). Nothing is saved until
+you review and confirm the topic list.
 
 ## Run it locally
 
@@ -54,7 +58,10 @@ Everything above works with no network and no AI.
 ## Stack
 
 Next.js (App Router, TypeScript, `src/`) · Tailwind CSS 3 · browser localStorage ·
-Gemini API route (planned, server-side only) · deployed on Vercel.
+Gemini API route (optional, server-side key) · deployed on Vercel.
+
+The AI route is `/api/ai`. Without `GEMINI_API_KEY` it answers 503 and the app
+falls back to local behaviour; see `.env.example`.
 
 ## Privacy
 

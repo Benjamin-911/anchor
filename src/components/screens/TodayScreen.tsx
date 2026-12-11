@@ -45,12 +45,14 @@ export default function TodayScreen({
   counts,
   topicNumber,
   gapCount,
+  onStart,
 }: {
   course: Course;
   topic: Topic | undefined;
   counts: Progress;
   topicNumber: number;
   gapCount: number;
+  onStart: () => void;
 }) {
   return (
     <div className="animate-rise-in">
@@ -78,9 +80,9 @@ export default function TodayScreen({
               <ProgressBar covered={counts.covered} total={counts.total} />
             </div>
 
-            <a href={serializeRoute("session")} className="btn-primary mt-5">
+            <button type="button" onClick={onStart} className="btn-primary mt-5">
               {topic.drifted ? "Pick this back up" : "Start studying"}
-            </a>
+            </button>
           </section>
 
           <div className="mt-4 grid grid-cols-2 gap-3">

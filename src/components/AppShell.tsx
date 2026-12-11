@@ -3,16 +3,27 @@
 import { useCallback, useEffect, useState } from "react";
 import BottomNav from "./BottomNav";
 import Notice from "./Notice";
+import AddSyllabusScreen from "./screens/AddSyllabusScreen";
 import GapsScreen, { type GapEntry } from "./screens/GapsScreen";
+import PlanScreen from "./screens/PlanScreen";
 import RecapScreen from "./screens/RecapScreen";
+import ReviewTopicsScreen from "./screens/ReviewTopicsScreen";
 import SessionScreen, { type CheckInResult } from "./screens/SessionScreen";
 import SyllabusScreen from "./screens/SyllabusScreen";
 import TodayScreen from "./screens/TodayScreen";
 import WelcomeScreen from "./screens/WelcomeScreen";
-import { currentTopic, gaps, matchTopicsLocally, progress, buildRecap } from "@/lib/logic";
-import { useRoute } from "@/lib/route";
+import {
+  buildRecap,
+  createCourse,
+  currentTopic,
+  gaps,
+  makeId,
+  matchTopicsLocally,
+  progress,
+} from "@/lib/logic";
+import { FOCUSED_ROUTES, useRoute } from "@/lib/route";
 import { useCourse, type StorageProblem } from "@/lib/useCourse";
-import type { Outcome, Topic } from "@/lib/types";
+import type { Draft, Outcome, Topic } from "@/lib/types";
 
 function noticeFor(outcome: Outcome, matched: number): string {
   if (outcome === "covered") return "Check-in saved. The next topic is ready when you are.";
@@ -70,20 +81,34 @@ export default function AppShell() {
   const { hydrated, course, problem, actions } = useCourse();
   const [route, navigate] = useRoute();
   const [notice, setNotice] = useState<string | null>(null);
+  const [draft, setDraft] = useState<Draft | null>(null);
+  const [sessionTopicId, setSessionTopicId] = useState<string | null>(null);
   const dismissNotice = useCallback(() => setNotice(null), []);
 
   const topic = course ? currentTopic(course.topics) : undefined;
   const counts = course ? progress(course.topics) : null;
   const gapList = course ? gaps(course.topics) : [];
+  const sessionTopic = course
+    ? course.topics.find((t) => t.id === sessionTopicId) ?? topic
+    : undefined;
 
   const positionOf = (target: Topic) => (course ? course.topics.indexOf(target) + 1 : 0);
   const entries = (topics: Topic[]): GapEntry[] =>
     topics.map((t) => ({ topic: t, position: positionOf(t) }));
 
-  // A check-in needs a topic. If there is none, Today is the honest place to be.
+  const startSession = useCallback(
+    (topicId?: string) => {
+      setSessionTopicId(topicId ?? null);
+      navigate("session");
+    },
+    [navigate],
+  );
+
+  // Routes that need something the learner has not got yet fall back politely.
   useEffect(() => {
-    if (hydrated && route === "session" && (!course || !topic)) navigate("today");
-  }, [hydrated, route, course, topic, navigate]);
+    if (!hydrated) return;
+    if (route === "session" && (!course || !sessionTopic)) navigate("today");
+  }, [hydrated, route, course, sessionTopic, navigate]);
 
   // ?demo=1 opens the sample course. Used for screenshots, the demo video and
   // anyone who wants to look around without pasting a syllabus.
@@ -93,17 +118,44 @@ export default function AppShell() {
     if (params.get("demo") === "1") actions.loadSample();
   }, [hydrated, course, actions]);
 
-  function handleCheckIn(result: CheckInResult) {
-    if (!course || !topic) return;
+  function handleParsed(topics: string[], source: "ai" | "local") {
+    setDraft({
+      title: course?.title ?? "",
+      topics: topics.map((title) => ({ id: makeId(), title })),
+      source,
+    });
+    navigate("review");
+  }
 
-    // Deterministic first: AI matching (step 4) refines this when it is available.
+  function handleSaveDraft(title: string, titles: string[]) {
+    const next = createCourse(title, titles);
+    actions.setCourse(next);
+    setDraft(null);
+    setSessionTopicId(null);
+    setNotice(
+      `Syllabus saved. ${next.topics.length} ${
+        next.topics.length === 1 ? "topic" : "topics"
+      } ready to start.`,
+    );
+    navigate("today");
+  }
+
+  function cancelDraft() {
+    setDraft(null);
+    navigate(course ? "syllabus" : "today");
+  }
+
+  function handleCheckIn(result: CheckInResult) {
+    if (!course || !sessionTopic) return;
+
+    // Deterministic first: AI matching (next step) refines this when available.
     const matched =
       result.outcome === "drifted" && result.note.trim()
         ? matchTopicsLocally(course.topics, result.note)
         : [];
 
     const next = actions.checkIn({
-      topicId: topic.id,
+      topicId: sessionTopic.id,
       outcome: result.outcome,
       note: result.note,
       matchedTopicIds: matched,
@@ -119,8 +171,11 @@ export default function AppShell() {
     }).length;
 
     setNotice(noticeFor(result.outcome, newlyShaky));
+    setSessionTopicId(null);
     navigate("today");
   }
+
+  const showNav = hydrated && course !== null && !FOCUSED_ROUTES.includes(route);
 
   return (
     <>
@@ -130,6 +185,19 @@ export default function AppShell() {
 
         {!hydrated ? (
           <Boot />
+        ) : route === "add" ? (
+          <AddSyllabusScreen onParsed={handleParsed} />
+        ) : route === "review" ? (
+          draft ? (
+            <ReviewTopicsScreen
+              draft={draft}
+              existing={course}
+              onSave={handleSaveDraft}
+              onCancel={cancelDraft}
+            />
+          ) : (
+            <Boot />
+          )
         ) : !course ? (
           <WelcomeScreen onSample={actions.loadSample} />
         ) : route === "gaps" ? (
@@ -137,13 +205,16 @@ export default function AppShell() {
             course={course}
             missed={entries(gapList.filter((t) => t.status === "missed"))}
             shaky={entries(gapList.filter((t) => t.status === "shaky"))}
+            onPlan={() => navigate("plan")}
           />
+        ) : route === "plan" ? (
+          <PlanScreen course={course} gapList={gapList} onStart={startSession} />
         ) : route === "syllabus" ? (
           <SyllabusScreen course={course} covered={counts?.covered ?? 0} />
         ) : route === "recap" ? (
           <RecapScreen course={course} recap={buildRecap(course)} />
-        ) : route === "session" && topic ? (
-          <SessionScreen course={course} topic={topic} onDone={handleCheckIn} />
+        ) : route === "session" && sessionTopic ? (
+          <SessionScreen course={course} topic={sessionTopic} onDone={handleCheckIn} />
         ) : (
           <TodayScreen
             course={course}
@@ -151,13 +222,12 @@ export default function AppShell() {
             counts={counts ?? progress([])}
             topicNumber={course.topics.findIndex((t) => t.id === topic?.id) + 1}
             gapCount={gapList.length}
+            onStart={() => startSession()}
           />
         )}
       </main>
 
-      {hydrated && course && route !== "session" && (
-        <BottomNav route={route} gapCount={gapList.length} />
-      )}
+      {showNav && <BottomNav route={route} gapCount={gapList.length} />}
     </>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { IconLock } from "@/components/icons";
+import { serializeRoute } from "@/lib/route";
 import { SAMPLE_COURSE_TITLE } from "@/lib/sample";
 
 export default function WelcomeScreen({ onSample }: { onSample: () => void }) {
@@ -24,6 +25,9 @@ export default function WelcomeScreen({ onSample }: { onSample: () => void }) {
         <button type="button" onClick={onSample} className="btn-primary mt-4">
           Try the sample course
         </button>
+        <a href={serializeRoute("add")} className="btn-secondary mt-2">
+          Paste my own syllabus
+        </a>
       </section>
 
       <div className="mt-6 flex items-start gap-2 text-[12.5px] leading-relaxed text-muted">

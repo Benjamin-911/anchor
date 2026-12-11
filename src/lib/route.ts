@@ -10,9 +10,29 @@ import { useCallback, useEffect, useState } from "react";
  * hash navigation still gives real back/forward, real links (`<a href="#/gaps">`)
  * and reload-to-screen.
  */
-export type Route = "today" | "gaps" | "syllabus" | "session" | "recap" | "plan";
+export type Route =
+  | "today"
+  | "gaps"
+  | "syllabus"
+  | "session"
+  | "recap"
+  | "plan"
+  | "add"
+  | "review";
 
-const ROUTES: readonly Route[] = ["today", "gaps", "syllabus", "session", "recap", "plan"];
+const ROUTES: readonly Route[] = [
+  "today",
+  "gaps",
+  "syllabus",
+  "session",
+  "recap",
+  "plan",
+  "add",
+  "review",
+];
+
+/** Routes where the bottom navigation is hidden to keep the task focused. */
+export const FOCUSED_ROUTES: readonly Route[] = ["session", "add", "review"];
 
 export function serializeRoute(route: Route): string {
   return `#/${route}`;
