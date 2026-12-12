@@ -170,8 +170,7 @@ AccessHack.
 
 ## Video
 
-Optional; leave it empty for now and add it before the deadline.
-
-When it is ready, upload it to YouTube as **Unlisted** and paste that link. Keep
-it between 1 and 3 minutes. The shot list is in `SUBMISSION.md` under "Demo
-video script".
+Optional. The entry is complete without it, so nothing needs to wait on a
+recording. If you do make one later, upload it to YouTube as **Unlisted** and
+paste that link; keep it between 1 and 3 minutes. The shot list is in
+`SUBMISSION.md` under "Demo video script".

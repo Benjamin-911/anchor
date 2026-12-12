@@ -165,5 +165,5 @@ Captured from the live deployment at 390x844, not from a local server.
 - [x] Confirm the live link opens with `?demo=1` on a phone.
 - [x] Live check, axe-core audit and offline reload pass against production.
 - [ ] Record the real-syllabus import on a phone; do not claim it until it is recorded.
-- [ ] Pick five screenshots from the current build and check the captions match.
-- [ ] Keep the video under three minutes.
+- [ ] Choose five screenshots from the current build and check the captions match.
+- [ ] (Optional) Record a demo video under three minutes; the entry is complete without one.
