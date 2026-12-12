@@ -21,6 +21,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "Anchor",
+    url: "/",
     title: TITLE,
     description: DESCRIPTION,
     images: [

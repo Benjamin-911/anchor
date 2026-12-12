@@ -10,7 +10,8 @@
     "start": "next start",
     "test": "tsx src/lib/logic.test.ts",
     "typecheck": "tsc --noEmit",
-    "verify": "npm test && npm run typecheck && npm run build"
+    "verify": "npm test && npm run typecheck && npm run build",
+    "live": "node scripts/live.mjs"
   },
   "engines": {
     "node": ">=20.9.0"

@@ -1,9 +1,10 @@
 # Anchor — Devpost submission copy
 
-Working copy of the entry. Replace the two placeholders before publishing.
+Working copy of the entry. Both links are live.
 
-- Live app: `[VERCEL URL]`
-- Source: `[GITHUB URL]`
+- Live app: `https://anchor-deep.vercel.app`
+- Demo: `https://anchor-deep.vercel.app/?demo=1`
+- Source: `https://github.com/Benjamin-911/anchor`
 
 ## Tagline
 
@@ -135,6 +136,8 @@ server-side) · Vercel.
 
 ## Screenshots and captions
 
+Captured from the live deployment at 390x844, not from a local server.
+
 1. `01-welcome.png` — Start with a sample syllabus or paste your own. No account.
 2. `02-today.png` — One topic at a time, with coverage and a plain way back.
 3. `06-gaps-populated.png` — Missed first, then shaky, in syllabus order.
@@ -158,8 +161,9 @@ server-side) · Vercel.
 
 ## Before publishing
 
-- [ ] Replace the live URL and repo URL above.
-- [ ] Record the real-syllabus import; do not claim it until it is recorded.
+- [x] Replace the live URL and repo URL above.
+- [x] Confirm the live link opens with `?demo=1` on a phone.
+- [x] Live check, axe-core audit and offline reload pass against production.
+- [ ] Record the real-syllabus import on a phone; do not claim it until it is recorded.
 - [ ] Pick five screenshots from the current build and check the captions match.
 - [ ] Keep the video under three minutes.
-- [ ] Confirm the live link opens with `?demo=1` on a phone.

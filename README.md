@@ -2,6 +2,8 @@
 
 Find your way back to the syllabus.
 
+**Live:** <https://anchor-deep.vercel.app> · **Demo:** <https://anchor-deep.vercel.app/?demo=1> · **Source:** <https://github.com/Benjamin-911/anchor>
+
 Anchor is a mobile-first study app for the thing most study apps ignore: **recovery**.
 Most tools give you a timer and a to-do list. Anchor notices when you drifted off
 your syllabus, works out what you skipped without noticing, and builds a short,
@@ -41,8 +43,12 @@ variables, and the checks to run on the live link.
 
 ## Dev tools
 
+- `node scripts/live.mjs https://your-site` checks the live deployment: the app
+  route, security headers, manifest, worker cache headers, icons, social card and
+  the AI route. `npm run live -- https://your-site` is the same thing.
 - `node scripts/shots.mjs` drives headless Chrome through the real UI at a 390x844
-  phone viewport and writes screenshots to `./screenshots` (ignored by git).
+  phone viewport and writes screenshots to `./screenshots` (ignored by git). Point
+  it at the live site with `BASE_URL=https://your-site node scripts/shots.mjs`.
 - `node scripts/probe.mjs <url>` prints layout measurements and any element
   overflowing the viewport.
 - `node scripts/make-icons.mjs` redraws the PWA icons into `public/` and the app
@@ -58,6 +64,8 @@ variables, and the checks to run on the live link.
   npx next start -p 3100
   node scripts/offline.mjs   # loads once, cuts the network, reloads, checks screens
   ```
+
+  Add `BASE_URL=https://your-site` to test the live deployment instead.
 
 ## How it works
 

@@ -14,7 +14,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const CHROME = "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
-const BASE = "http://localhost:3000";
+const BASE = process.env.BASE_URL ?? "http://localhost:3000";
 const PORT = 9334;
 const OUT = path.join(process.cwd(), "screenshots");
 const PROFILE = path.join(process.env.TEMP ?? ".", "anchor-shots-profile");
@@ -100,6 +100,21 @@ const inPage = {
     return el.value;
   })()`,
 };
+
+/** The shell renders an aria-busy skeleton until saved state is ready. Screenshot
+ *  only once it is gone, so a slow first load never produces a blank frame. */
+async function waitForReady(send, timeout = 20000) {
+  const started = Date.now();
+  while (Date.now() - started < timeout) {
+    const { result } = await send("Runtime.evaluate", {
+      expression: `!document.querySelector('[aria-busy="true"]') && document.body.innerText.trim().length > 0`,
+      returnByValue: true,
+    });
+    if (result.value) return true;
+    await sleep(150);
+  }
+  return false;
+}
 
 const SCENARIOS = [
   {
@@ -253,6 +268,9 @@ try {
 
   for (const scenario of SCENARIOS) {
     await send("Page.navigate", { url: scenario.url });
+    if (!(await waitForReady(send))) {
+      console.error(`  ! ${scenario.name}: still loading after navigate`);
+    }
     await sleep(scenario.settle ?? 1200);
 
     for (const step of scenario.steps ?? []) {
@@ -279,6 +297,10 @@ try {
         }
       }
       if (step.settle) await sleep(step.settle);
+    }
+
+    if (!(await waitForReady(send))) {
+      console.error(`  ! ${scenario.name}: still loading before capture`);
     }
 
     const { data } = await send("Page.captureScreenshot", {

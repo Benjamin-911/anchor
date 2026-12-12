@@ -50,11 +50,17 @@ the hackathon asks for a source repo, so public is the safer choice.
 
 5. Press **Deploy**. The first build takes a minute or two.
 
+`vercel.json` pins the framework to Next.js, so a wrong preset in the dashboard
+cannot quietly turn the app into a static folder.
+
 Without `GEMINI_API_KEY`, the app still works: pasted text is parsed on the
 device and the photo button explains that AI reading is off. Do not add the key
 on the client and never prefix it with `NEXT_PUBLIC_`.
 
 ## 3. Check the live site
+
+`npm run live -- https://<project>.vercel.app` covers the mechanical checks below
+in one command. Then walk the first few by hand:
 
 Open the production URL on a phone, ideally a cheap Android on mobile data:
 
@@ -94,6 +100,7 @@ touched by a deploy.
 
 | Symptom | Cause |
 | --- | --- |
+| Every app route 404s but `/sw.js` and the icons load | Framework preset is not Next.js, or Root/Output Directory points at `public`. Set Framework to **Next.js**, clear Root and Output Directory, then redeploy. `vercel.json` pins the framework; the dashboard can still override the directories. |
 | `/api/ai` returns 503 | Key not set for this environment, or set after the last deploy |
 | `/api/ai` returns 429 | Per-instance rate limit; wait, or raise `RATE_LIMIT` |
 | Build fails on Node version | Project needs Node 20.9+; set Node 22.x in Vercel settings |

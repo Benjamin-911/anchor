@@ -5,6 +5,7 @@
  *   npx next start -p 3100
  *   node scripts/offline.mjs
  *
+ * Point it at the live site instead with BASE_URL=https://your-app.vercel.app.
  * Loads the app once so the service worker can cache the shell and chunks,
  * cuts the network at the browser level, reloads, and checks the real screens
  * still work. Writes screenshots/13-offline.png.
@@ -14,7 +15,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const CHROME = "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
-const BASE = "http://localhost:3100";
+const BASE = process.env.BASE_URL ?? "http://localhost:3100";
 const PORT = 9336;
 const OUT = path.join(process.cwd(), "screenshots");
 const PROFILE = path.join(process.env.TEMP ?? ".", "anchor-offline-profile");
