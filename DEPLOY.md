@@ -42,7 +42,7 @@ the hackathon asks for a source repo, so public is the safer choice.
    | Name | Value | Needed? |
    | --- | --- | --- |
    | `GEMINI_API_KEY` | key from <https://aistudio.google.com/apikey> | Optional |
-   | `GEMINI_MODEL` | e.g. `gemini-2.5-flash-lite` | Optional |
+   | `GEMINI_MODEL` | e.g. `gemini-flash-lite-latest` | Optional |
    | `NEXT_PUBLIC_SITE_URL` | `https://<project>.vercel.app` | Recommended |
 
    `NEXT_PUBLIC_SITE_URL` is only used to build absolute links for the social

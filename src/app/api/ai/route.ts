@@ -17,7 +17,9 @@ import { NextResponse } from "next/server";
 export const runtime = "nodejs";
 export const maxDuration = 30;
 
-const MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash-lite";
+// Model IDs come and go; the alias follows the current flash-lite. Override with
+// GEMINI_MODEL if your key only has access to a specific version.
+const MODEL = process.env.GEMINI_MODEL || "gemini-flash-lite-latest";
 const ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
 const UPSTREAM_TIMEOUT_MS = 18_000;
 
