@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "Anchor — a study app that helps you recover when you drift off the syllabus.",
+  "license": "MIT",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

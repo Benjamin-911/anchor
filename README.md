@@ -67,8 +67,9 @@ The rules live in `src/lib/logic.ts` and are covered by `src/lib/logic.test.ts`:
 - **Check-in**: covered → covered · partly → shaky · drifted → stays queued and is
   protected from being called "missed"; topics named in the drift note become
   shaky.
-- **Skipping ahead** marks the untouched topics before it as **missed**, so they
-  are recoverable instead of silently lost.
+- **Moving ahead** in the syllabus, including when a drift note names a later
+  topic, marks the untouched topics before it as **missed**, so they are
+  recoverable instead of silently lost.
 - **Gaps** lists missed first, then shaky, in syllabus order.
 - **Catch-up plan** gives every gap at least five minutes, weights missed topics
   double, and sums exactly to the time you have.
@@ -104,4 +105,4 @@ switched off.
 
 ## Licence
 
-MIT
+MIT. See [LICENSE](./LICENSE).
